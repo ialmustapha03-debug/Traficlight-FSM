@@ -6,7 +6,10 @@ enum State {RED, GREEN, YELLOW};
  State currentState = RED; 
  unsigned long previousMills = 0;
  unsigned long currentMills;
- unsigned long interval = 1000;
+ unsigned long yellowinterval = 1000;
+ unsigned long greeninterval = 5000;
+ unsigned long redinterval = 5000;
+
 
 
 void setup() {
@@ -24,7 +27,7 @@ void loop() {
      digitalWrite(redPin, HIGH);
      digitalWrite(greenPin, LOW);
      digitalWrite(yellowPin, LOW);
-    if(currentMills - previousMills >= interval){
+    if(currentMills - previousMills >= redinterval){
      previousMills = currentMills;
        currentState = GREEN;
     }
@@ -33,7 +36,7 @@ void loop() {
      digitalWrite(redPin, LOW);
      digitalWrite(greenPin, HIGH);
      digitalWrite(yellowPin, LOW);
-    if(currentMills - previousMills >= interval){
+    if(currentMills - previousMills >= greeninterval){
      previousMills = currentMills;
        currentState = YELLOW;
     }
@@ -42,7 +45,7 @@ void loop() {
      digitalWrite(redPin, LOW);
      digitalWrite(greenPin, LOW);
      digitalWrite(yellowPin, HIGH);
-    if(currentMills - previousMills >= interval){
+    if(currentMills - previousMills >= yellowinterval){
      previousMills = currentMills;
        currentState = RED;
     }
